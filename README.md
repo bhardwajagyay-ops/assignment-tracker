@@ -42,7 +42,7 @@ I often miss my calculus homework as my professor doesn't really follow a schedu
 
 - [x] Create an interactive main menu
 - [x] Add assignments with hardcoded due dates
-- [ ] Implement user-entered date parsing
+- [x] Implement user-entered date parsing
 - [ ] Display assignments sorted by due date
 - [ ] Remove or mark assignments as completed
 - [ ] Save and load assignments using Pickle

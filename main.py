@@ -14,7 +14,8 @@ while True:
     if choice == "1":
         name = input("Enter assignment name: ")
         class_name = input("Enter class name: ")
-        due_date = date(2026, 12, 1)
+        due_date_input = input("Enter due date (YYYY-MM-DD): ")
+        due_date = date.fromisoformat(due_date_input)
 
         assignment = {
             "name": name,
