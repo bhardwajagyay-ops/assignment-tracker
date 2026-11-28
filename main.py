@@ -25,12 +25,20 @@ while True:
         assignments.append(assignment)
         print("Assignment added successfully!")
 
-        # temporary output for testing
-        print(assignments)
+    elif choice == "2":
+        if len(assignments) == 0:
+            print("No assignments found.")
+        else:
+            assignments.sort(key = lambda assignment: assignment["due_date"])
+
+            print("\n===== Assignments =====")
+
+            for index, assignment in enumerate(assignments, start = 1):
+                print(f"{index}. {assignment['name']} | {assignment['class']} | Due: {assignment['due_date']}")
     elif choice == "5":
         print("Goodbye!")
         break
-    elif choice in ["2", "3", "4"]:
+    elif choice in ["3", "4"]:
         print("Feature coming soon!")
     else:
         print("Invalid choice. Please try again.")
