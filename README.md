@@ -8,7 +8,13 @@ A Python application to track assignments and deadlines
 
 I often miss my calculus homework as my professor doesn't really follow a schedule while posting homework. This project aims to make sure I don't miss my homework for any of my classes by warning me on startup.
 
+## Tech Stack
 
+- Python: Core programming language.
+- datetime: Used for storing dates, sorting assignments
+  and calculating upcoming deadlines.
+- Pickle: Chosen because it can save and restore Python
+  date objects directly without converting them to strings.
 
 
 
