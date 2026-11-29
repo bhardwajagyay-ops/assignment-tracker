@@ -222,5 +222,5 @@ __marimo__/
 # Streamlit
 .streamlit/secrets.toml
 
-    # Local assignment data
-    assignments.pkl
+# Local assignment data
+assignments.pkl
