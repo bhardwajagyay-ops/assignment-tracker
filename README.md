@@ -45,7 +45,7 @@ I often miss my calculus homework as my professor doesn't really follow a schedu
 - [x] Implement user-entered date parsing
 - [x] Display assignments sorted by due date
 - [x] Mark assignments as completed and remove
-- [ ] Save and load assignments using Pickle
+- [x] Save and load assignments using Pickle
 
 ### Schedule Features
 
