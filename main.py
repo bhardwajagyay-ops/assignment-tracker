@@ -6,9 +6,8 @@ while True:
     print("\n===== Assignment Tracker =====")
     print("1. Add assignment")
     print("2. View assignments")
-    print("3. Remove assignment")
-    print("4. Mark assignment as completed")
-    print("5. Quit")
+    print("3. Mark assignment as finished")
+    print("4. Quit")    
 
     choice = input("Enter your choice: ")
     if choice == "1":
@@ -35,10 +34,23 @@ while True:
 
             for index, assignment in enumerate(assignments, start = 1):
                 print(f"{index}. {assignment['name']} | {assignment['class']} | Due: {assignment['due_date']}")
-    elif choice == "5":
+    elif choice == "3":
+        if len(assignments) == 0:
+            print("No assignments found.")
+        else:
+            assignments.sort(key = lambda assignment: assignment["due_date"])
+
+            print("\n===== Assignments =====")
+
+            for index, assignment in enumerate(assignments, start = 1):
+                print(f"{index}. {assignment['name']} | {assignment['class']} | Due: {assignment['due_date']}")
+            finished_number = int(input("Enter the number of the assignment to be marked as finished: "))
+            finished_index = finished_number - 1
+            finished_assignment = assignments.pop(finished_index)
+
+            print(f"Assignment '{finished_assignment['name']}' marked as finished!")
+    elif choice == "4":
         print("Goodbye!")
-        break
-    elif choice in ["3", "4"]:
-        print("Feature coming soon!")
+        break    
     else:
         print("Invalid choice. Please try again.")
