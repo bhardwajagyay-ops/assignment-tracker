@@ -14,8 +14,6 @@ def save_assignments():
     with open(SAVE_FILE, "wb") as file:
         pickle.dump(assignments, file)
 
-assignments = load_assignments()
-
 def display_assignments():
     if len(assignments) == 0:
         print("No assignments found.")
@@ -26,6 +24,31 @@ def display_assignments():
 
         for index, assignment in enumerate(assignments, start = 1):
             print(f"{index}. {assignment['name']} | {assignment['class']} | Due: {assignment['due_date']}")
+
+def deadline_warnings():
+    today = date.today()
+
+    for assignment in assignments:
+        days_remaining = (assignment["due_date"] - today).days
+        warning_message = ""
+
+        if days_remaining < 0:
+            warning_message = f"OVERDUE by {abs(days_remaining)} day(s)!"
+        
+        elif days_remaining == 0:
+            warning_message = "Due TODAY!"
+        
+        elif days_remaining == 1:
+            warning_message = "Due TOMORROW!"
+        
+        elif days_remaining <= 2:
+            warning_message = f"Due in 2 days!"
+        
+        if warning_message != "":
+            print(f"WARNING: Assignment '{assignment['name']}' | {assignment['class']} | Due: {assignment['due_date']} | {warning_message}")
+
+assignments = load_assignments()
+deadline_warnings()
 
 while True:
     print("\n===== Assignment Tracker =====")
