@@ -27,7 +27,7 @@ I often miss my calculus homework as my professor doesn't really follow a schedu
 |PART|DECISION|
 |-|-|
 |Language|Python, command line|
-|Fields|name, class, due date (11:59 pm assumed)|
+|Fields|name, class, due date |
 |MVP actions|add, show sorted by due date, remove or mark finished|
 |Saving|data survives closing the program|
 |Schedule features|"due soon" warning on startup, for anything within 2 days|
@@ -53,7 +53,7 @@ I often miss my calculus homework as my professor doesn't really follow a schedu
 
 ### Error Handling
 
-- [x] Handle invalid dates, empty inputs and invalid menu choices
+- [x] Handle invalid dates, empty inputs, invalid menu choices and invalid assignment selections
 
 ### Version 2.0
 
@@ -65,6 +65,8 @@ I often miss my calculus homework as my professor doesn't really follow a schedu
 The Assignment Tracker is a menu driven Python program that on start up loads in saved assignments and warns the user of upcoming and overdue deadlines. Users can add, view and finish assignments. Input validation is done to avoid invalid entries and selections. Assignments are saved automatically using Pickle when they are added or removed.
 
 ![System Diagram](system-diagram.png)
+
+The `assignments.pkl` file is read when the program starts and updated whenever an assignment is added or removed. It is excluded from version control using `.gitignore` because it contains local user data.
 
 ## Setup Instructions
 
@@ -99,7 +101,8 @@ On systems where Python 3 is accessed using 'python3', run:
 
 ```bash
 python3 main.py
-```When you add the first assignment to the program, a local save file will automatically be created. No existing save file is needed. The program uses Python's built-in datetime and pickle modules, so no other Python packages are needed.
+```
+When you add the first assignment to the program, a local save file will automatically be created. No existing save file is needed. The program uses Python's built-in datetime and pickle modules, so no other Python packages are needed.
 
 ## Example Run
 
