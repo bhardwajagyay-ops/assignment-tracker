@@ -47,6 +47,15 @@ def deadline_warnings():
         if warning_message != "":
             print(f"WARNING: Assignment '{assignment['name']}' | {assignment['class']} | Due: {assignment['due_date']} | {warning_message}")
 
+def get_non_empty_input(prompt):
+    while True:
+        value = input(prompt).strip()
+
+        if value != "":
+            return value
+
+        print("Input cannot be empty. Please try again.")
+
 assignments = load_assignments()
 deadline_warnings()
 
@@ -59,10 +68,15 @@ while True:
 
     choice = input("Enter your choice: ")
     if choice == "1":
-        name = input("Enter assignment name: ")
-        class_name = input("Enter class name: ")
-        due_date_input = input("Enter due date (YYYY-MM-DD): ")
-        due_date = date.fromisoformat(due_date_input)
+        name = get_non_empty_input("Enter assignment name: ")
+        class_name = get_non_empty_input("Enter class name: ")
+        while True:
+            due_date_input = get_non_empty_input("Enter due date (YYYY-MM-DD): ")
+            try:
+                due_date = date.fromisoformat(due_date_input)
+                break
+            except ValueError:
+                print("Invalid date. Please enter a valid date in YYYY-MM-DD format.")
 
         assignment = {
             "name": name,
@@ -81,7 +95,18 @@ while True:
         else:
             display_assignments()
 
-            finished_number = int(input("Enter the number of the assignment to be marked as finished: "))
+            while True:
+                try:
+                    finished_number = int(input("Enter the number of the assignment to be marked as finished: "))
+
+                    if 1 <= finished_number <= len(assignments):
+                        break
+
+                    print("Invalid assignment number. Please try again.")
+
+                except ValueError:
+                    print("Please enter a valid integer.")
+
             finished_index = finished_number - 1
             finished_assignment = assignments.pop(finished_index)
             save_assignments()
