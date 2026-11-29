@@ -53,10 +53,93 @@ I often miss my calculus homework as my professor doesn't really follow a schedu
 
 ### Error Handling
 
-- [ ] Handle invalid dates, empty inputs and invalid menu choices
+- [x] Handle invalid dates, empty inputs and invalid menu choices
 
 ### Version 2.0
 
 - [ ] Implement background deadline notifications
 - [ ] Automatically fetch assignments from class websites using Selenium
 
+## How It Works
+
+The Assignment Tracker is a menu driven Python program that on start up loads in saved assignments and warns the user of upcoming and overdue deadlines. Users can add, view and finish assignments. Input validation is done to avoid invalid entries and selections. Assignments are saved automatically using Pickle when they are added or removed.
+
+![System Diagram](system-diagram.png)
+
+## Setup Instructions
+
+### Requirements 
+
+- Python 3.7 or later
+- Git
+
+The program does not require any additional Python packages since it only uses the built-in datetime and pickle modules of Python.
+
+### Running The Program
+
+1. Clone the repository:
+
+```bash
+git clone https://github.com/bhardwajagyay-ops/assignment-tracker.git
+```
+
+2. Navigate to the project folder
+
+```bash
+cd assignment-tracker
+```
+
+3. Run thr program
+
+```bash
+python main.py
+```
+
+On systems where Python 3 is accessed using 'python3', run:
+
+```bash
+python3 main.py
+```When you add the first assignment to the program, a local save file will automatically be created. No existing save file is needed. The program uses Python's built-in datetime and pickle modules, so no other Python packages are needed.
+
+## Example Run
+
+The following example demonstrates adding an assignment, viewing the assignment list, and quitting the program.
+
+```text
+$ python main.py
+
+===== Assignment Tracker =====
+1. Add assignment
+2. View assignments
+3. Mark assignment as finished
+4. Quit
+Enter your choice: 1
+Enter assignment name: Homework 1
+Enter class name: CS18000
+Enter due date (YYYY-MM-DD): 2026-12-05
+Assignment added successfully!
+
+===== Assignment Tracker =====
+1. Add assignment
+2. View assignments
+3. Mark assignment as finished
+4. Quit
+Enter your choice: 2
+
+===== Assignments =====
+1. Homework 1 | CS18000 | Due: 2026-12-05
+
+===== Assignment Tracker =====
+1. Add assignment
+2. View assignments
+3. Mark assignment as finished
+4. Quit
+Enter your choice: 4
+Goodbye!
+```
+
+The assignment is automatically saved to `assignments.pkl` and will remain available the next time the program is launched.
+
+## Demo
+
+Project demonstration video: Coming soon.
