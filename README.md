@@ -49,7 +49,7 @@ I often miss my calculus homework as my professor doesn't really follow a schedu
 
 ### Schedule Features
 
-- [ ] Implement startup warnings for assignments due within 2 days on a separate feature branch, test and merge into main
+- [x] Implement startup warnings for assignments due within 2 days on a separate feature branch, test and merge into main
 
 ### Error Handling
 
