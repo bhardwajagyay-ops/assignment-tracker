@@ -1,6 +1,20 @@
+import pickle
 from datetime import date
 
-assignments = []
+SAVE_FILE = "assignments.pkl"
+
+def load_assignments():
+    try:
+        with open(SAVE_FILE, "rb") as file:
+            return pickle.load(file)
+    except FileNotFoundError:
+        return []
+
+def save_assignments():
+    with open(SAVE_FILE, "wb") as file:
+        pickle.dump(assignments, file)
+
+assignments = load_assignments()
 
 while True:
     print("\n===== Assignment Tracker =====")
@@ -22,6 +36,7 @@ while True:
             "due_date": due_date,            
         }
         assignments.append(assignment)
+        save_assignments()
         print("Assignment added successfully!")
 
     elif choice == "2":
@@ -47,6 +62,7 @@ while True:
             finished_number = int(input("Enter the number of the assignment to be marked as finished: "))
             finished_index = finished_number - 1
             finished_assignment = assignments.pop(finished_index)
+            save_assignments()
 
             print(f"Assignment '{finished_assignment['name']}' marked as finished!")
     elif choice == "4":
