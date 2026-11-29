@@ -16,6 +16,17 @@ def save_assignments():
 
 assignments = load_assignments()
 
+def display_assignments():
+    if len(assignments) == 0:
+        print("No assignments found.")
+    else:
+        assignments.sort(key = lambda assignment: assignment["due_date"])
+
+        print("\n===== Assignments =====")
+
+        for index, assignment in enumerate(assignments, start = 1):
+            print(f"{index}. {assignment['name']} | {assignment['class']} | Due: {assignment['due_date']}")
+
 while True:
     print("\n===== Assignment Tracker =====")
     print("1. Add assignment")
@@ -40,25 +51,13 @@ while True:
         print("Assignment added successfully!")
 
     elif choice == "2":
-        if len(assignments) == 0:
-            print("No assignments found.")
-        else:
-            assignments.sort(key = lambda assignment: assignment["due_date"])
-
-            print("\n===== Assignments =====")
-
-            for index, assignment in enumerate(assignments, start = 1):
-                print(f"{index}. {assignment['name']} | {assignment['class']} | Due: {assignment['due_date']}")
+        display_assignments()
     elif choice == "3":
         if len(assignments) == 0:
             print("No assignments found.")
         else:
-            assignments.sort(key = lambda assignment: assignment["due_date"])
+            display_assignments()
 
-            print("\n===== Assignments =====")
-
-            for index, assignment in enumerate(assignments, start = 1):
-                print(f"{index}. {assignment['name']} | {assignment['class']} | Due: {assignment['due_date']}")
             finished_number = int(input("Enter the number of the assignment to be marked as finished: "))
             finished_index = finished_number - 1
             finished_assignment = assignments.pop(finished_index)
