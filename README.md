@@ -91,7 +91,7 @@ git clone https://github.com/bhardwajagyay-ops/assignment-tracker.git
 cd assignment-tracker
 ```
 
-3. Run thr program
+3. Run the program
 
 ```bash
 python main.py
@@ -145,4 +145,6 @@ The assignment is automatically saved to `assignments.pkl` and will remain avail
 
 ## Demo
 
-Project demonstration video: Coming soon.
+## Demo
+
+[Watch the video walkthrough](https://www.youtube.com/watch?v=7Td3SN2secs)
